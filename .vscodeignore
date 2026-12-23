@@ -1,0 +1,9 @@
+src/**
+test/**
+test-build/**
+node_modules/**
+tsconfig.json
+tsconfig.test.json
+esbuild.mjs
+*.vsix
+.gitignore

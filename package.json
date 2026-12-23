@@ -1,0 +1,134 @@
+{
+  "name": "transeditor",
+  "displayName": "TransEditor",
+  "description": "Bidirectional real-time LLM translation workspace inside VS Code with multi-tab support, incremental caching, and sentence highlight sync.",
+  "version": "0.1.0",
+  "publisher": "aidenli",
+  "author": {
+    "name": "aidenli"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aidenli/transeditor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aidenli/transeditor/issues"
+  },
+  "homepage": "https://github.com/aidenli/transeditor#readme",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "translate",
+    "translator",
+    "translation",
+    "llm",
+    "openai",
+    "deepseek",
+    "bilingual",
+    "i18n"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc --noEmit && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test": "tsc -p tsconfig.test.json && node --test test-build/test/*.test.js",
+    "package": "npx @vscode/vsce package --no-dependencies",
+    "publish:marketplace": "npx @vscode/vsce publish --no-dependencies"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "transeditor.open",
+        "title": "TransEditor: Open Translator"
+      },
+      {
+        "command": "transeditor.sendSelection",
+        "title": "TransEditor: Send Selection to Translator"
+      },
+      {
+        "command": "transeditor.setLlmApiKey",
+        "title": "TransEditor: Set LLM API Key"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "transeditor.sendSelection",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TransEditor",
+      "properties": {
+        "transeditor.debounceMs": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 300,
+          "maximum": 5000,
+          "description": "Delay in milliseconds after typing stops before translating."
+        },
+        "transeditor.concurrency": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 50,
+          "description": "Maximum number of concurrent translation batches (0 means unlimited)."
+        },
+        "transeditor.llm.baseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "Base URL of the OpenAI-compatible chat completions API."
+        },
+        "transeditor.llm.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "Model name sent to the OpenAI-compatible API."
+        },
+        "transeditor.llm.systemPrompt": {
+          "type": "string",
+          "default": "You are a precise translator. Translate faithfully without adding explanations, notes, or extra formatting.",
+          "description": "System prompt used by the LLM engine."
+        },
+        "transeditor.llm.disableThinking": {
+          "type": "boolean",
+          "default": true,
+          "description": "默认向兼容模型发送关闭思考参数以降低延迟和消耗。"
+        },
+        "transeditor.ui.highlightColor": {
+          "type": "string",
+          "default": "#FDE68A",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "句子联动高亮颜色（#RRGGBB）"
+        },
+        "transeditor.llm.maxCharsPerBatch": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 500,
+          "maximum": 12000,
+          "description": "Maximum characters per batch for the LLM engine."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
