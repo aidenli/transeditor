@@ -47,7 +47,6 @@
     "watch": "node esbuild.mjs --watch",
     "test": "tsc -p tsconfig.test.json && node --test test-build/test/*.test.js",
     "package": "npx @vscode/vsce package --no-dependencies",
-    "publish:marketplace": "npx @vscode/vsce publish --no-dependencies",
     "publish:openvsx": "npx ovsx publish --no-dependencies"
   },
   "contributes": {
